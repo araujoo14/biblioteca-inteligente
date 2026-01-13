@@ -10,6 +10,8 @@ class LivroRepository:
         with open("data/livros.json", encoding="utf-8") as arquivo:
             dados = json.load(arquivo)
 
+            self.lista = dados
+
         return dados
 
     def informacoes(self, dic: dict) -> object:
@@ -33,8 +35,6 @@ class LivroRepository:
         dic['titulo'] = titulo
         self.lista.append(dic)
         self.salvar_dados()
-        
-
 
     def listar_livros(self):
         lista_livros = []
@@ -44,9 +44,8 @@ class LivroRepository:
         return lista_livros
     
     def buscar(self, autor: str, titulo: str):
-        if autor not in self.lista or titulo not in self.lista:
-            print('Livro não encontrado!')
-        else:
-            print(autor)
-            print(titulo)
+        for dic in self.lista:
 
+            if dic['autor'] != autor or dic['titulo'] != titulo:
+                print('Livro não encontrado!')
+            
